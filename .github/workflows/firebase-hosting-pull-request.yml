@@ -1,0 +1,33 @@
+# Gera um link de pré-visualização (preview channel) no Firebase Hosting
+# para cada Pull Request aberto no repositório. O link aparece como
+# comentário automático no próprio PR.
+name: Preview no Firebase Hosting (PR)
+
+on: pull_request
+
+jobs:
+  build_and_preview:
+    # Não roda em PRs vindos de forks (eles não têm acesso aos secrets)
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      # Se o projeto passar a ter etapa de build (npm), descomente:
+      # - name: Instalar Node.js
+      #   uses: actions/setup-node@v4
+      #   with:
+      #     node-version: 20
+      # - name: Instalar dependências e gerar build
+      #   run: npm ci && npm run build
+
+      - name: Publicar preview no Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
