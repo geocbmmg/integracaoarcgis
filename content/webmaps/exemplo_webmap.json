@@ -1,0 +1,31 @@
+{
+  "operationalLayers": [],
+  "baseMap": {
+    "baseMapLayers": [
+      {
+        "id": "basemap-topo",
+        "layerType": "ArcGISTiledMapServiceLayer",
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer",
+        "visibility": true,
+        "opacity": 1,
+        "title": "Mapa Topográfico Mundial"
+      }
+    ],
+    "title": "Topográfico"
+  },
+  "initialState": {
+    "viewpoint": {
+      "targetGeometry": {
+        "spatialReference": { "wkid": 102100, "latestWkid": 3857 },
+        "xmin": -4980000,
+        "ymin": -2530000,
+        "xmax": -4590000,
+        "ymax": -2100000
+      }
+    }
+  },
+  "spatialReference": { "wkid": 102100, "latestWkid": 3857 },
+  "version": "2.27",
+  "authoringApp": "GitHubDeploy",
+  "authoringAppVersion": "1.0"
+}

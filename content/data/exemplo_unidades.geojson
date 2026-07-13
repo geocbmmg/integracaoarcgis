@@ -1,0 +1,32 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Unidade Exemplo 1 - Belo Horizonte",
+        "tipo": "Batalhão",
+        "municipio": "Belo Horizonte"
+      },
+      "geometry": { "type": "Point", "coordinates": [-43.9345, -19.9245] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Unidade Exemplo 2 - Contagem",
+        "tipo": "Companhia",
+        "municipio": "Contagem"
+      },
+      "geometry": { "type": "Point", "coordinates": [-44.0537, -19.932] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Unidade Exemplo 3 - Juiz de Fora",
+        "tipo": "Batalhão",
+        "municipio": "Juiz de Fora"
+      },
+      "geometry": { "type": "Point", "coordinates": [-43.3503, -21.7642] }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Credenciais locais — NUNCA commitar
+.env
+*.env
+
+# Sistema
+.DS_Store
+Thumbs.db

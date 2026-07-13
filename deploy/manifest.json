@@ -1,0 +1,24 @@
+{
+  "default_folder": "GitHub Deploy",
+  "items": [
+    {
+      "key": "exemplo-unidades",
+      "action": "publish_data",
+      "title": "Unidades CBMMG (exemplo)",
+      "source": "content/data/exemplo_unidades.geojson",
+      "snippet": "Camada de exemplo publicada automaticamente pelo GitHub Actions. Pode ser removida do manifesto.",
+      "tags": ["cbmmg", "exemplo", "deploy-automatico"],
+      "sharing": "private"
+    },
+    {
+      "key": "exemplo-webmap",
+      "action": "update_item_json",
+      "item_type": "Web Map",
+      "title": "Mapa Web de Exemplo (deploy automático)",
+      "source": "content/webmaps/exemplo_webmap.json",
+      "snippet": "Web map de exemplo criado automaticamente pelo GitHub Actions. Pode ser removido do manifesto.",
+      "tags": ["cbmmg", "exemplo", "deploy-automatico"],
+      "sharing": "private"
+    }
+  ]
+}

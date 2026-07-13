@@ -1,0 +1,37 @@
+# Validação em pull requests: garante que o manifesto e os scripts estão
+# corretos ANTES de o código chegar à main (onde o deploy real acontece).
+# Não precisa de secrets — nada é publicado aqui.
+
+name: Validação (CI)
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    name: Validar manifesto e plano de deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validar sintaxe dos scripts
+        run: python -m py_compile deploy/deploy.py deploy/validate_manifest.py
+
+      - name: Validar manifesto
+        run: python deploy/validate_manifest.py
+
+      - name: Simular plano de deploy (offline)
+        run: python deploy/deploy.py --dry-run
